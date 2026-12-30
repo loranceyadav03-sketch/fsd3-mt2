@@ -13,7 +13,13 @@ const itemSchema = new mongoose.Schema({
   reportDate: { type: Date, required: true },
   studentName: { type: String, required: true, trim: true },
   rollNumber: { type: String, required: true, trim: true },
-  contactEmail: { type: String, required: true, trim: true, lowercase: true },
+  contactEmail: {
+    type: String,
+    required: true,
+    trim: true,
+    lowercase: true,
+    match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"]
+  },
   status: { type: String, enum: ["Open", "Claimed", "Returned"], default: "Open" }
 }, { timestamps: true });
 

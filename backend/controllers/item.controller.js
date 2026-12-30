@@ -3,7 +3,8 @@ import Item from "../models/Item.js";
 
 export async function createItem(req, res) {
   try {
-    const item = await Item.create(req.body);
+    const { status, ...report } = req.body;
+    const item = await Item.create({ ...report, status: "Open" });
     res.status(201).json(item);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -16,7 +17,10 @@ export async function getItems(req, res) {
     const filter = {};
     if (reportType) filter.reportType = reportType;
     if (category) filter.category = category;
-    if (search) filter.itemName = { $regex: search, $options: "i" };
+    if (search) {
+      const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.itemName = { $regex: escapedSearch, $options: "i" };
+    }
     const items = await Item.find(filter).sort({ createdAt: -1 });
     res.json(items);
   } catch (error) {
