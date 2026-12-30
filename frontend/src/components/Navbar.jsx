@@ -6,6 +6,7 @@ export default function Navbar() {
     <nav>
       <NavLink to="/">Dashboard</NavLink>
       <NavLink to="/browse">Browse items</NavLink>
+      <NavLink to="/events">Events</NavLink>
       <NavLink to="/report" className="nav-cta">+ Report item</NavLink>
     </nav>
   </header>;
