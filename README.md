@@ -48,9 +48,21 @@ The frontend uses `/api` and Vite proxies it to `http://localhost:5000`.
 | DELETE | `/api/items/:id` | Delete item |
 | GET | `/api/dashboard` | Dashboard statistics |
 
+## Render deployment
+The repository includes `render.yaml` for a Render Blueprint.
+
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint from the GitHub repository.
+3. Set `MONGODB_URI` to the MongoDB Atlas connection string for `CampusLostFoundDB`.
+4. Set `VITE_API_URL` to the deployed backend URL plus `/api`, for example:
+   `https://campus-lost-found-api.onrender.com/api`
+5. Apply the Blueprint and wait for both services to finish deploying.
+
+Render static-site rewrites send React Router paths such as `/items/:id` to `index.html`.
+
 ## Important
 - Database: `CampusLostFoundDB`
 - Collection: `items`
 - New reports default to `Open`.
 - Do not commit `.env`, `node_modules`, or database credentials.
-- Replace the footer placeholder with your name and university roll number before submission.
+- Footer displays the submitted student name and university roll number.
