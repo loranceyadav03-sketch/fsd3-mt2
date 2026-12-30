@@ -52,7 +52,28 @@ The frontend uses `/api` and Vite proxies it to `http://localhost:5000`.
 | GET | `/api/events/:eventId/registrations` | List registrations for an event |
 | GET/POST | `/api/registrations` | List/create student registrations |
 | GET/PUT/DELETE | `/api/registrations/:id` | Read/update/delete registration |
-| GET/POST | `/api/student-registrations` | Alias for registration endpoints |
+| GET/POST | `/api/student-registrations` | Alias for registration list/create |
+| GET/PUT/DELETE | `/api/student-registrations/:id` | Alias for registration read/update/delete |
+
+## Extra Event and Student Registration schemas
+These endpoints were added to satisfy the PDF evaluation/final-submission references to Event REST APIs and Student Registration REST APIs.
+
+### Event
+- `eventName`: required string
+- `description`: required string
+- `eventDate`: required date
+- `location`: required string
+- `category`: required string
+- `organizer`: required string
+
+### Student Registration
+- `eventId`: required existing Event ObjectId
+- `studentName`: required string
+- `rollNumber`: required string
+- `contactEmail`: required valid email
+- `registrationDate`: required date, defaults to current date
+
+One roll number may register only once per event.
 
 ## Render deployment
 The repository includes `render.yaml` for a Render Blueprint.
