@@ -47,6 +47,12 @@ The frontend uses `/api` and Vite proxies it to `http://localhost:5000`.
 | PUT | `/api/items/:id` | Update item fields/status |
 | DELETE | `/api/items/:id` | Delete item |
 | GET | `/api/dashboard` | Dashboard statistics |
+| GET/POST | `/api/events` | List/create events |
+| GET/PUT/DELETE | `/api/events/:id` | Read/update/delete event |
+| GET | `/api/events/:eventId/registrations` | List registrations for an event |
+| GET/POST | `/api/registrations` | List/create student registrations |
+| GET/PUT/DELETE | `/api/registrations/:id` | Read/update/delete registration |
+| GET/POST | `/api/student-registrations` | Alias for registration endpoints |
 
 ## Render deployment
 The repository includes `render.yaml` for a Render Blueprint.
